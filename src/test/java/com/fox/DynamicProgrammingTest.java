@@ -19,10 +19,14 @@ public class DynamicProgrammingTest {
 
     }
 
-    /* Flight prices are stored in an int array, each array item represents the price for a given day
+    /* Train prices are stored in an int array, each array item represents the price for a given day
     I.e. {5, 8, 6, 9, 4} here the price on day one is 5; day 2, 8; etc.
     Two arguments are parsed, an array of departures and returns. A return must be on the same day
     or later than a departure.
+
+    E.g. departures = [5, 8, 6, 9, 10]
+    arrivals = [10,8,6,9,4]
+    cheapest_flights = 9
     */
     //TODO: Need to have expected values here?
     public static Stream<Arguments> validCheapestFlightArgs(){

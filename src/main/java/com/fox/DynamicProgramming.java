@@ -8,18 +8,19 @@ public class DynamicProgramming {
     // {9, 4, 6}
     // 9   12 12
     public int returnCheapestFlights(int[] departures, int[] arrivals) {
-        // Base case
 
         if(departures == null || arrivals == null ||departures.length == 0){
             return 0;
         }
 
-        if (departures.length == != arrivals.length){
+        if (departures.length != arrivals.length){
             throw new IllegalArgumentException("departures and arrivals must have same length");
         }
 
         int n = arrivals.length;
 
+        // Base case
+        //int[] cheapest = new int[n];
         if(n == 1){
             return departures[0] + arrivals[0];
         }
