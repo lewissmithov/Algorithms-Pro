@@ -1,6 +1,8 @@
 package com.fox;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 public class DynamicProgramming {
 
@@ -19,13 +21,10 @@ public class DynamicProgramming {
 
         int n = arrivals.length; //2
 
-
-
         // Base case
         if(n == 1){
             return departures[0] + arrivals[0];
         }
-
 
         int minCost = departures[0] + arrivals[0];
         int minDeparture = departures[0];
@@ -46,5 +45,36 @@ public class DynamicProgramming {
 
         return minCost;
 
+    }
+
+    //Two-method pattern (effectively DFS with memorization). Leetcode medium / pathfinding
+    public List<int[]> findPath(boolean[][] maze){
+        if(maze == null || maze.length == 0){ return null; }
+
+        List<int[]> route = new ArrayList<>();
+
+        //Recursive backtracking
+        //Reverse Path finding (from bottom right corner)
+        if(findPath(maze, maze.length - 1, maze[0].length - 1, route)){
+            return route;
+        }
+        return null;
+    }
+
+    private boolean findPath(boolean[][] maze, int r, int c, List<int[]> route){
+        //Base case validation
+        if(c < 0 || r < 0 || !maze[r][c]){
+            return false;
+        }
+
+        //Origin / Starting point detection
+        boolean isAtOrigin = (r == 0) && (c == 0);
+
+        //Stops immediately if at origin (success!)
+        if(isAtOrigin || findPath(maze, r - 1, c, route) || findPath(maze, r, c -1, route)){
+            route.add(new int[]{r, c});
+            return true;
+        }
+        return false;
     }
 }

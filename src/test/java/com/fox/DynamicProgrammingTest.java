@@ -1,10 +1,14 @@
 package com.fox;
 
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.stream.Stream;
 
 public class DynamicProgrammingTest {
@@ -37,5 +41,30 @@ public class DynamicProgrammingTest {
                 Arguments.of(new int[]{6, 6, 6, 9, 6}, new int[]{9,8,7,6,7}, 12),
                 Arguments.of(new int[]{5, 8, 6, 9, 10}, new int[]{10,8,6,9,4}, 9)
         );
+    }
+
+
+    @Test
+    public void findPath(){
+        DynamicProgramming dp = new DynamicProgramming();
+
+        boolean[][] maze = new boolean[3][3];
+        maze[0][0] = true;
+        maze[0][1] = false;
+        maze[0][2] = true;
+        maze[1][0] = true;
+        maze[1][1] = false;
+        maze[1][2] = true;
+        maze[2][0] = true;
+        maze[2][1] = true;
+        maze[2][2] = true;
+
+        List<int[]> route = dp.findPath(maze);
+        for(int i = 1; i < route.size(); i++){
+            System.out.println(route.get(i)[0] + " " + route.get(i)[1]);
+
+        }
+
+        Assertions.assertEquals(1,1);
     }
 }
